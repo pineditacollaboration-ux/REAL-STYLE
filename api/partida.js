@@ -341,6 +341,31 @@ module.exports = async (req, res) => {
                                 transform: scale(1.015);
                                 box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
                             }
+                            @keyframes logoPulse {
+                                0%, 100% { box-shadow: 0 0 18px rgba(0, 176, 244, 0.4); }
+                                50% { box-shadow: 0 0 28px rgba(0, 176, 244, 0.75); }
+                            }
+                            @keyframes msgFadeIn {
+                                from { opacity: 0; transform: translateY(6px); }
+                                to { opacity: 1; transform: translateY(0); }
+                            }
+                            @keyframes zoomIn {
+                                from { opacity: 0; transform: scale(0.94); }
+                                to { opacity: 1; transform: scale(1); }
+                            }
+                            .hero-logo {
+                                animation: logoPulse 3.2s ease-in-out infinite;
+                            }
+                            .message-group {
+                                animation: msgFadeIn 0.28s ease-out both;
+                            }
+                            .lightbox-modal.active .lightbox-img {
+                                animation: zoomIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+                            }
+                            .roster-sidebar:hover, .chat-wrapper:hover {
+                                border-color: rgba(0, 176, 244, 0.32);
+                                transition: border-color 0.3s ease;
+                            }
                             @media (max-width: 900px) {
                                 .layout-container {
                                     flex-direction: column;
@@ -750,6 +775,7 @@ module.exports = async (req, res) => {
                                 --border-subtle: rgba(0, 176, 244, 0.22);
                             }
 
+                            html { scroll-behavior: smooth; }
                             * { box-sizing: border-box; margin: 0; padding: 0; }
                             body {
                                 background-color: var(--bg-body);
@@ -1777,6 +1803,31 @@ module.exports = async (req, res) => {
                             .attachment-image-wrap img:hover {
                                 transform: scale(1.015);
                                 box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+                            }
+                            @keyframes logoPulse {
+                                0%, 100% { box-shadow: 0 0 18px rgba(0, 176, 244, 0.4); }
+                                50% { box-shadow: 0 0 28px rgba(0, 176, 244, 0.75); }
+                            }
+                            @keyframes msgFadeIn {
+                                from { opacity: 0; transform: translateY(6px); }
+                                to { opacity: 1; transform: translateY(0); }
+                            }
+                            @keyframes zoomIn {
+                                from { opacity: 0; transform: scale(0.94); }
+                                to { opacity: 1; transform: scale(1); }
+                            }
+                            .hero-logo {
+                                animation: logoPulse 3.2s ease-in-out infinite;
+                            }
+                            .message-group {
+                                animation: msgFadeIn 0.28s ease-out both;
+                            }
+                            .lightbox-modal.active .lightbox-img {
+                                animation: zoomIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+                            }
+                            .roster-sidebar:hover, .chat-wrapper:hover {
+                                border-color: rgba(0, 176, 244, 0.32);
+                                transition: border-color 0.3s ease;
                             }
                             @media (max-width: 900px) {
                                 .layout-container {
