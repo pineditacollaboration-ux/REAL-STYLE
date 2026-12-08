@@ -358,13 +358,378 @@ module.exports = async (req, res) => {
                             }
                             .message-group {
                                 animation: msgFadeIn 0.28s ease-out both;
+                                transition: background 0.15s ease, box-shadow 0.15s ease;
+                            }
+                            .message-group:hover {
+                                box-shadow: inset 3px 0 0 rgba(0, 176, 244, 0.65);
                             }
                             .lightbox-modal.active .lightbox-img {
                                 animation: zoomIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
                             }
+                            .roster-sidebar, .chat-wrapper {
+                                backdrop-filter: blur(12px);
+                            }
                             .roster-sidebar:hover, .chat-wrapper:hover {
                                 border-color: rgba(0, 176, 244, 0.32);
                                 transition: border-color 0.3s ease;
+                            }
+                            #scroll-progress {
+                                position: fixed;
+                                top: 0;
+                                left: 0;
+                                height: 3px;
+                                width: 0%;
+                                background: linear-gradient(90deg, #00b0f4, #38bdf8, #6ee7b7);
+                                box-shadow: 0 0 10px rgba(0, 176, 244, 0.8);
+                                z-index: 9999;
+                                transition: width 0.1s ease-out;
+                            }
+                            .msg-avatar {
+                                border: 1.5px solid rgba(0, 176, 244, 0.35);
+                                transition: transform 0.2s ease, border-color 0.2s ease;
+                            }
+                            .msg-avatar:hover {
+                                transform: scale(1.06);
+                                border-color: rgba(0, 176, 244, 0.75);
+                            }
+                            .bot-tag {
+                                box-shadow: 0 0 10px rgba(0, 176, 244, 0.35);
+                            }
+                            .user-mention, .role-mention {
+                                transition: filter 0.15s ease, transform 0.15s ease;
+                            }
+                            .user-mention:hover, .role-mention:hover {
+                                filter: brightness(1.18);
+                            }
+                            .embed-image img {
+                                transition: transform 0.25s ease, box-shadow 0.25s ease;
+                            }
+                            .embed-image img:hover {
+                                transform: scale(1.01);
+                                box-shadow: 0 8px 24px rgba(0, 176, 244, 0.18);
+                            }
+                            .scroll-btn:focus-visible {
+                                outline: 2px solid #00b0f4;
+                                outline-offset: 2px;
+                            }
+                            .pill-mode:hover {
+                                box-shadow: 0 0 16px rgba(0, 176, 244, 0.35);
+                                border-color: rgba(0, 176, 244, 0.65);
+                            }
+                            .roster-team + .roster-team {
+                                padding-top: 14px;
+                                border-top: 1px solid rgba(0, 176, 244, 0.14);
+                            }
+                            .chat-channel-name {
+                                font-family: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+                                letter-spacing: 0.03em;
+                            }
+                            .embed-title {
+                                font-family: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+                                letter-spacing: 0.02em;
+                            }
+                            .roster-player-item:active {
+                                transform: scale(0.98);
+                            }
+                            .filter-chip:active {
+                                transform: scale(0.97);
+                            }
+                            ::selection {
+                                background: rgba(0, 176, 244, 0.35);
+                                color: #fff;
+                            }
+                            .hero-logo {
+                                transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+                            }
+                            .hero-logo:hover {
+                                transform: scale(1.06) rotate(-2deg);
+                            }
+                            .lightbox-close {
+                                transition: transform 0.25s ease, background 0.2s ease;
+                            }
+                            .lightbox-close:hover {
+                                transform: rotate(90deg) scale(1.08);
+                                background: rgba(0, 176, 244, 0.25);
+                            }
+                            .inline-code, .code-block {
+                                background: #061121;
+                                border: 1px solid rgba(0, 176, 244, 0.22);
+                            }
+                            /* HUD GRID & PREMIUM SHIMMER PACK */
+                            body::before {
+                                content: '';
+                                position: fixed;
+                                inset: 0;
+                                background-image:
+                                    linear-gradient(rgba(0, 176, 244, 0.035) 1px, transparent 1px),
+                                    linear-gradient(90deg, rgba(0, 176, 244, 0.035) 1px, transparent 1px);
+                                background-size: 42px 42px;
+                                pointer-events: none;
+                                z-index: -1;
+                            }
+                            @keyframes shimmerSweep {
+                                0% { transform: translateX(-100%); }
+                                100% { transform: translateX(200%); }
+                            }
+                            .pill-winner {
+                                position: relative;
+                                overflow: hidden;
+                            }
+                            .pill-winner::after {
+                                content: '';
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                width: 50%;
+                                height: 100%;
+                                background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.22), transparent);
+                                animation: shimmerSweep 3.4s ease-in-out infinite;
+                                pointer-events: none;
+                            }
+                            .roster-player-item:focus-visible,
+                            .filter-chip:focus-visible,
+                            .pill-badge:focus-visible {
+                                outline: 2px solid #00b0f4;
+                                outline-offset: 2px;
+                            }
+                            .embed-field {
+                                background: rgba(0, 176, 244, 0.035);
+                                border: 1px solid rgba(0, 176, 244, 0.1);
+                                border-radius: 6px;
+                                padding: 8px 10px;
+                                transition: border-color 0.2s ease, background 0.2s ease;
+                            }
+                            .embed-field:hover {
+                                background: rgba(0, 176, 244, 0.065);
+                                border-color: rgba(0, 176, 244, 0.25);
+                            }
+                            .badge-mvp {
+                                box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
+                            }
+                            .badge-creator {
+                                box-shadow: 0 0 10px rgba(59, 130, 246, 0.35);
+                            }
+                            .replied-message {
+                                transition: color 0.15s ease, opacity 0.15s ease;
+                                opacity: 0.88;
+                            }
+                            .replied-message:hover {
+                                opacity: 1;
+                            }
+                            .hero-title h1 {
+                                filter: drop-shadow(0 0 12px rgba(0, 176, 244, 0.28));
+                            }
+                            video {
+                                border-radius: 8px;
+                                border: 1px solid rgba(0, 176, 244, 0.25);
+                                box-shadow: 0 8px 24px rgba(0, 10, 25, 0.5);
+                            }
+                            /* AURORA & DETAIL POLISH PACK */
+                            @keyframes auroraFloat {
+                                0%, 100% { opacity: 0.55; transform: translateY(0px); }
+                                50% { opacity: 0.9; transform: translateY(4px); }
+                            }
+                            .hero-header::before {
+                                content: '';
+                                position: absolute;
+                                inset: 0;
+                                background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(0, 176, 244, 0.14), transparent);
+                                pointer-events: none;
+                                animation: auroraFloat 6s ease-in-out infinite;
+                            }
+                            .d-emoji {
+                                transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+                            }
+                            .d-emoji:hover {
+                                transform: scale(1.22);
+                            }
+                            .embed-footer {
+                                padding-top: 10px;
+                                border-top: 1px solid rgba(0, 176, 244, 0.12);
+                            }
+                            .embed-author {
+                                padding-bottom: 6px;
+                                border-bottom: 1px solid rgba(0, 176, 244, 0.1);
+                            }
+                            .status-badge.badge-edited {
+                                background: rgba(0, 176, 244, 0.08);
+                                border: 1px solid rgba(0, 176, 244, 0.22);
+                                color: #7dd3fc;
+                                padding: 1px 6px;
+                                border-radius: 9999px;
+                            }
+                            .status-badge.badge-deleted {
+                                box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+                            }
+                            .msg-author-name {
+                                transition: filter 0.15s ease;
+                            }
+                            .msg-author-name:hover {
+                                filter: brightness(1.2);
+                            }
+                            /* ESPORTS HUD CORNERS & INTERACTION PACK */
+                            .roster-sidebar, .chat-wrapper {
+                                position: relative;
+                                box-shadow:
+                                    0 16px 40px rgba(0, 8, 22, 0.65),
+                                    inset 0 1px 0 rgba(0, 176, 244, 0.18);
+                            }
+                            .roster-player-item {
+                                position: relative;
+                                overflow: hidden;
+                            }
+                            .roster-player-item::before {
+                                content: '';
+                                position: absolute;
+                                left: 0;
+                                top: 20%;
+                                bottom: 20%;
+                                width: 3px;
+                                border-radius: 0 4px 4px 0;
+                                background: #00b0f4;
+                                opacity: 0;
+                                transition: opacity 0.2s ease, top 0.2s ease, bottom 0.2s ease;
+                            }
+                            .roster-player-item:hover::before,
+                            .roster-player-item.active::before {
+                                opacity: 1;
+                                top: 10%;
+                                bottom: 10%;
+                            }
+                            .roster-player-item.active {
+                                box-shadow: 0 0 18px rgba(0, 176, 244, 0.22);
+                            }
+                            .channel-mention {
+                                background: rgba(0, 176, 244, 0.14);
+                                color: #38bdf8;
+                                border: 1px solid rgba(0, 176, 244, 0.3);
+                                padding: 1px 6px;
+                                border-radius: 5px;
+                                font-weight: 600;
+                            }
+                            .scroll-nav {
+                                animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+                            }
+                            .empty-state {
+                                padding: 48px 20px;
+                                text-align: center;
+                                color: var(--text-muted);
+                                font-size: 14px;
+                                border: 1px dashed rgba(0, 176, 244, 0.22);
+                                border-radius: 12px;
+                                margin: 20px;
+                                background: rgba(0, 176, 244, 0.03);
+                            }
+                            .hero-title .sub {
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 6px;
+                            }
+                            .hero-title .sub::before {
+                                content: '';
+                                width: 6px;
+                                height: 6px;
+                                border-radius: 50%;
+                                background: #00b0f4;
+                                box-shadow: 0 0 8px rgba(0, 176, 244, 0.85);
+                                display: inline-block;
+                            }
+                            /* PRO ESPORTS VISUAL & ANIMATION PACK */
+                            @keyframes cyanBorderPulse {
+                                0%, 100% { border-color: rgba(0, 176, 244, 0.22); }
+                                50% { border-color: rgba(0, 176, 244, 0.45); }
+                            }
+                            @keyframes floatSlow {
+                                0%, 100% { transform: translateY(0px); }
+                                50% { transform: translateY(-4px); }
+                            }
+                            .hero-logo {
+                                position: relative;
+                            }
+                            .hero-logo::after {
+                                content: '';
+                                position: absolute;
+                                inset: -2px;
+                                border-radius: 14px;
+                                border: 1px solid rgba(0, 176, 244, 0.45);
+                                pointer-events: none;
+                                animation: cyanBorderPulse 3s ease-in-out infinite;
+                            }
+                            .msg-timestamp {
+                                font-size: 11px;
+                                color: rgba(147, 197, 253, 0.65);
+                                transition: color 0.15s ease;
+                            }
+                            .message-group:hover .msg-timestamp {
+                                color: rgba(147, 197, 253, 0.95);
+                            }
+                            .msg-compact-time {
+                                font-family: 'JetBrains Mono', monospace;
+                                font-size: 10.5px;
+                                color: rgba(147, 197, 253, 0.45);
+                            }
+                            .message-row:hover .msg-compact-time {
+                                color: #38bdf8;
+                            }
+                            .team1-tag {
+                                box-shadow: inset 0 0 18px rgba(0, 176, 244, 0.08);
+                            }
+                            .team2-tag {
+                                box-shadow: inset 0 0 18px rgba(239, 68, 68, 0.08);
+                            }
+                            .roster-team-title {
+                                transition: transform 0.2s ease, box-shadow 0.2s ease;
+                            }
+                            .roster-team:hover .roster-team-title {
+                                transform: translateX(2px);
+                            }
+                            .search-box-wrap input::placeholder {
+                                color: rgba(147, 197, 253, 0.55);
+                            }
+                            .filter-chip svg {
+                                transition: transform 0.2s ease;
+                            }
+                            .filter-chip:hover svg {
+                                transform: scale(1.15);
+                            }
+                            .scroll-btn svg {
+                                transition: transform 0.2s ease;
+                            }
+                            .scroll-btn:hover svg {
+                                transform: scale(1.15);
+                            }
+                            .discord-embed {
+                                position: relative;
+                                overflow: hidden;
+                            }
+                            .discord-embed::before {
+                                content: '';
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                right: 0;
+                                height: 1px;
+                                background: linear-gradient(90deg, var(--embed-color, #00b0f4), transparent 70%);
+                                opacity: 0.6;
+                                pointer-events: none;
+                            }
+                            .embed-description {
+                                color: #e2e8f0;
+                                line-height: 1.55;
+                            }
+                            .embed-footer {
+                                color: rgba(147, 197, 253, 0.75);
+                            }
+                            .mention-avatar {
+                                border: 1px solid rgba(0, 176, 244, 0.4);
+                            }
+                            .roster-name {
+                                letter-spacing: 0.01em;
+                            }
+                            .pill-msgs {
+                                background: rgba(0, 176, 244, 0.08);
+                                color: #bae6fd;
+                                border: 1px solid rgba(0, 176, 244, 0.22);
                             }
                             @media (max-width: 900px) {
                                 .layout-container {
@@ -385,6 +750,7 @@ module.exports = async (req, res) => {
                         </style>
                     </head>
                     <body>
+                        <div id="scroll-progress"></div>
                         <div class="card">
                             <h1>404 • Partida No Encontrada</h1>
                             <p>El registro de esta partida no existe en el sistema.</p>
@@ -991,6 +1357,7 @@ module.exports = async (req, res) => {
                                 height: 28px;
                                 border-radius: 50%;
                                 object-fit: cover;
+                                border: 1.5px solid rgba(0, 176, 244, 0.45);
                             }
                             .roster-info {
                                 flex: 1;
@@ -1821,13 +2188,378 @@ module.exports = async (req, res) => {
                             }
                             .message-group {
                                 animation: msgFadeIn 0.28s ease-out both;
+                                transition: background 0.15s ease, box-shadow 0.15s ease;
+                            }
+                            .message-group:hover {
+                                box-shadow: inset 3px 0 0 rgba(0, 176, 244, 0.65);
                             }
                             .lightbox-modal.active .lightbox-img {
                                 animation: zoomIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
                             }
+                            .roster-sidebar, .chat-wrapper {
+                                backdrop-filter: blur(12px);
+                            }
                             .roster-sidebar:hover, .chat-wrapper:hover {
                                 border-color: rgba(0, 176, 244, 0.32);
                                 transition: border-color 0.3s ease;
+                            }
+                            #scroll-progress {
+                                position: fixed;
+                                top: 0;
+                                left: 0;
+                                height: 3px;
+                                width: 0%;
+                                background: linear-gradient(90deg, #00b0f4, #38bdf8, #6ee7b7);
+                                box-shadow: 0 0 10px rgba(0, 176, 244, 0.8);
+                                z-index: 9999;
+                                transition: width 0.1s ease-out;
+                            }
+                            .msg-avatar {
+                                border: 1.5px solid rgba(0, 176, 244, 0.35);
+                                transition: transform 0.2s ease, border-color 0.2s ease;
+                            }
+                            .msg-avatar:hover {
+                                transform: scale(1.06);
+                                border-color: rgba(0, 176, 244, 0.75);
+                            }
+                            .bot-tag {
+                                box-shadow: 0 0 10px rgba(0, 176, 244, 0.35);
+                            }
+                            .user-mention, .role-mention {
+                                transition: filter 0.15s ease, transform 0.15s ease;
+                            }
+                            .user-mention:hover, .role-mention:hover {
+                                filter: brightness(1.18);
+                            }
+                            .embed-image img {
+                                transition: transform 0.25s ease, box-shadow 0.25s ease;
+                            }
+                            .embed-image img:hover {
+                                transform: scale(1.01);
+                                box-shadow: 0 8px 24px rgba(0, 176, 244, 0.18);
+                            }
+                            .scroll-btn:focus-visible {
+                                outline: 2px solid #00b0f4;
+                                outline-offset: 2px;
+                            }
+                            .pill-mode:hover {
+                                box-shadow: 0 0 16px rgba(0, 176, 244, 0.35);
+                                border-color: rgba(0, 176, 244, 0.65);
+                            }
+                            .roster-team + .roster-team {
+                                padding-top: 14px;
+                                border-top: 1px solid rgba(0, 176, 244, 0.14);
+                            }
+                            .chat-channel-name {
+                                font-family: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+                                letter-spacing: 0.03em;
+                            }
+                            .embed-title {
+                                font-family: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+                                letter-spacing: 0.02em;
+                            }
+                            .roster-player-item:active {
+                                transform: scale(0.98);
+                            }
+                            .filter-chip:active {
+                                transform: scale(0.97);
+                            }
+                            ::selection {
+                                background: rgba(0, 176, 244, 0.35);
+                                color: #fff;
+                            }
+                            .hero-logo {
+                                transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+                            }
+                            .hero-logo:hover {
+                                transform: scale(1.06) rotate(-2deg);
+                            }
+                            .lightbox-close {
+                                transition: transform 0.25s ease, background 0.2s ease;
+                            }
+                            .lightbox-close:hover {
+                                transform: rotate(90deg) scale(1.08);
+                                background: rgba(0, 176, 244, 0.25);
+                            }
+                            .inline-code, .code-block {
+                                background: #061121;
+                                border: 1px solid rgba(0, 176, 244, 0.22);
+                            }
+                            /* HUD GRID & PREMIUM SHIMMER PACK */
+                            body::before {
+                                content: '';
+                                position: fixed;
+                                inset: 0;
+                                background-image:
+                                    linear-gradient(rgba(0, 176, 244, 0.035) 1px, transparent 1px),
+                                    linear-gradient(90deg, rgba(0, 176, 244, 0.035) 1px, transparent 1px);
+                                background-size: 42px 42px;
+                                pointer-events: none;
+                                z-index: -1;
+                            }
+                            @keyframes shimmerSweep {
+                                0% { transform: translateX(-100%); }
+                                100% { transform: translateX(200%); }
+                            }
+                            .pill-winner {
+                                position: relative;
+                                overflow: hidden;
+                            }
+                            .pill-winner::after {
+                                content: '';
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                width: 50%;
+                                height: 100%;
+                                background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.22), transparent);
+                                animation: shimmerSweep 3.4s ease-in-out infinite;
+                                pointer-events: none;
+                            }
+                            .roster-player-item:focus-visible,
+                            .filter-chip:focus-visible,
+                            .pill-badge:focus-visible {
+                                outline: 2px solid #00b0f4;
+                                outline-offset: 2px;
+                            }
+                            .embed-field {
+                                background: rgba(0, 176, 244, 0.035);
+                                border: 1px solid rgba(0, 176, 244, 0.1);
+                                border-radius: 6px;
+                                padding: 8px 10px;
+                                transition: border-color 0.2s ease, background 0.2s ease;
+                            }
+                            .embed-field:hover {
+                                background: rgba(0, 176, 244, 0.065);
+                                border-color: rgba(0, 176, 244, 0.25);
+                            }
+                            .badge-mvp {
+                                box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
+                            }
+                            .badge-creator {
+                                box-shadow: 0 0 10px rgba(59, 130, 246, 0.35);
+                            }
+                            .replied-message {
+                                transition: color 0.15s ease, opacity 0.15s ease;
+                                opacity: 0.88;
+                            }
+                            .replied-message:hover {
+                                opacity: 1;
+                            }
+                            .hero-title h1 {
+                                filter: drop-shadow(0 0 12px rgba(0, 176, 244, 0.28));
+                            }
+                            video {
+                                border-radius: 8px;
+                                border: 1px solid rgba(0, 176, 244, 0.25);
+                                box-shadow: 0 8px 24px rgba(0, 10, 25, 0.5);
+                            }
+                            /* AURORA & DETAIL POLISH PACK */
+                            @keyframes auroraFloat {
+                                0%, 100% { opacity: 0.55; transform: translateY(0px); }
+                                50% { opacity: 0.9; transform: translateY(4px); }
+                            }
+                            .hero-header::before {
+                                content: '';
+                                position: absolute;
+                                inset: 0;
+                                background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(0, 176, 244, 0.14), transparent);
+                                pointer-events: none;
+                                animation: auroraFloat 6s ease-in-out infinite;
+                            }
+                            .d-emoji {
+                                transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+                            }
+                            .d-emoji:hover {
+                                transform: scale(1.22);
+                            }
+                            .embed-footer {
+                                padding-top: 10px;
+                                border-top: 1px solid rgba(0, 176, 244, 0.12);
+                            }
+                            .embed-author {
+                                padding-bottom: 6px;
+                                border-bottom: 1px solid rgba(0, 176, 244, 0.1);
+                            }
+                            .status-badge.badge-edited {
+                                background: rgba(0, 176, 244, 0.08);
+                                border: 1px solid rgba(0, 176, 244, 0.22);
+                                color: #7dd3fc;
+                                padding: 1px 6px;
+                                border-radius: 9999px;
+                            }
+                            .status-badge.badge-deleted {
+                                box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+                            }
+                            .msg-author-name {
+                                transition: filter 0.15s ease;
+                            }
+                            .msg-author-name:hover {
+                                filter: brightness(1.2);
+                            }
+                            /* ESPORTS HUD CORNERS & INTERACTION PACK */
+                            .roster-sidebar, .chat-wrapper {
+                                position: relative;
+                                box-shadow:
+                                    0 16px 40px rgba(0, 8, 22, 0.65),
+                                    inset 0 1px 0 rgba(0, 176, 244, 0.18);
+                            }
+                            .roster-player-item {
+                                position: relative;
+                                overflow: hidden;
+                            }
+                            .roster-player-item::before {
+                                content: '';
+                                position: absolute;
+                                left: 0;
+                                top: 20%;
+                                bottom: 20%;
+                                width: 3px;
+                                border-radius: 0 4px 4px 0;
+                                background: #00b0f4;
+                                opacity: 0;
+                                transition: opacity 0.2s ease, top 0.2s ease, bottom 0.2s ease;
+                            }
+                            .roster-player-item:hover::before,
+                            .roster-player-item.active::before {
+                                opacity: 1;
+                                top: 10%;
+                                bottom: 10%;
+                            }
+                            .roster-player-item.active {
+                                box-shadow: 0 0 18px rgba(0, 176, 244, 0.22);
+                            }
+                            .channel-mention {
+                                background: rgba(0, 176, 244, 0.14);
+                                color: #38bdf8;
+                                border: 1px solid rgba(0, 176, 244, 0.3);
+                                padding: 1px 6px;
+                                border-radius: 5px;
+                                font-weight: 600;
+                            }
+                            .scroll-nav {
+                                animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+                            }
+                            .empty-state {
+                                padding: 48px 20px;
+                                text-align: center;
+                                color: var(--text-muted);
+                                font-size: 14px;
+                                border: 1px dashed rgba(0, 176, 244, 0.22);
+                                border-radius: 12px;
+                                margin: 20px;
+                                background: rgba(0, 176, 244, 0.03);
+                            }
+                            .hero-title .sub {
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 6px;
+                            }
+                            .hero-title .sub::before {
+                                content: '';
+                                width: 6px;
+                                height: 6px;
+                                border-radius: 50%;
+                                background: #00b0f4;
+                                box-shadow: 0 0 8px rgba(0, 176, 244, 0.85);
+                                display: inline-block;
+                            }
+                            /* PRO ESPORTS VISUAL & ANIMATION PACK */
+                            @keyframes cyanBorderPulse {
+                                0%, 100% { border-color: rgba(0, 176, 244, 0.22); }
+                                50% { border-color: rgba(0, 176, 244, 0.45); }
+                            }
+                            @keyframes floatSlow {
+                                0%, 100% { transform: translateY(0px); }
+                                50% { transform: translateY(-4px); }
+                            }
+                            .hero-logo {
+                                position: relative;
+                            }
+                            .hero-logo::after {
+                                content: '';
+                                position: absolute;
+                                inset: -2px;
+                                border-radius: 14px;
+                                border: 1px solid rgba(0, 176, 244, 0.45);
+                                pointer-events: none;
+                                animation: cyanBorderPulse 3s ease-in-out infinite;
+                            }
+                            .msg-timestamp {
+                                font-size: 11px;
+                                color: rgba(147, 197, 253, 0.65);
+                                transition: color 0.15s ease;
+                            }
+                            .message-group:hover .msg-timestamp {
+                                color: rgba(147, 197, 253, 0.95);
+                            }
+                            .msg-compact-time {
+                                font-family: 'JetBrains Mono', monospace;
+                                font-size: 10.5px;
+                                color: rgba(147, 197, 253, 0.45);
+                            }
+                            .message-row:hover .msg-compact-time {
+                                color: #38bdf8;
+                            }
+                            .team1-tag {
+                                box-shadow: inset 0 0 18px rgba(0, 176, 244, 0.08);
+                            }
+                            .team2-tag {
+                                box-shadow: inset 0 0 18px rgba(239, 68, 68, 0.08);
+                            }
+                            .roster-team-title {
+                                transition: transform 0.2s ease, box-shadow 0.2s ease;
+                            }
+                            .roster-team:hover .roster-team-title {
+                                transform: translateX(2px);
+                            }
+                            .search-box-wrap input::placeholder {
+                                color: rgba(147, 197, 253, 0.55);
+                            }
+                            .filter-chip svg {
+                                transition: transform 0.2s ease;
+                            }
+                            .filter-chip:hover svg {
+                                transform: scale(1.15);
+                            }
+                            .scroll-btn svg {
+                                transition: transform 0.2s ease;
+                            }
+                            .scroll-btn:hover svg {
+                                transform: scale(1.15);
+                            }
+                            .discord-embed {
+                                position: relative;
+                                overflow: hidden;
+                            }
+                            .discord-embed::before {
+                                content: '';
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                right: 0;
+                                height: 1px;
+                                background: linear-gradient(90deg, var(--embed-color, #00b0f4), transparent 70%);
+                                opacity: 0.6;
+                                pointer-events: none;
+                            }
+                            .embed-description {
+                                color: #e2e8f0;
+                                line-height: 1.55;
+                            }
+                            .embed-footer {
+                                color: rgba(147, 197, 253, 0.75);
+                            }
+                            .mention-avatar {
+                                border: 1px solid rgba(0, 176, 244, 0.4);
+                            }
+                            .roster-name {
+                                letter-spacing: 0.01em;
+                            }
+                            .pill-msgs {
+                                background: rgba(0, 176, 244, 0.08);
+                                color: #bae6fd;
+                                border: 1px solid rgba(0, 176, 244, 0.22);
                             }
                             @media (max-width: 900px) {
                                 .layout-container {
@@ -1848,6 +2580,7 @@ module.exports = async (req, res) => {
                         </style>
                     </head>
                     <body>
+                        <div id="scroll-progress"></div>
                         <!-- BARRA SUPERIOR HERO -->
                         <header class="hero-header">
                             <div class="hero-inner">
@@ -2073,6 +2806,20 @@ module.exports = async (req, res) => {
                                     });
                                 }
                             }
+                            window.addEventListener('scroll', () => {
+                                const h = document.documentElement;
+                                const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+                                const bar = document.getElementById('scroll-progress');
+                                if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+                            }, { passive: true });
+                            document.addEventListener('keydown', (e) => {
+                                if (e.key === 'Escape') closeLightbox();
+                                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                                    e.preventDefault();
+                                    const inp = document.querySelector('.search-box-wrap input');
+                                    if (inp) inp.focus();
+                                }
+                            });
                             function scrollToTop() {
                                 window.scrollTo({ top: 0, behavior: 'smooth' });
                             }
