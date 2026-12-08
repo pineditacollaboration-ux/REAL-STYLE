@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const mongoose = require('mongoose');
 
 const TranscriptSchema = new mongoose.Schema({}, { strict: false });
