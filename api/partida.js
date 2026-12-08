@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const mongoose = require('mongoose');
 
-const TranscriptSchema = new mongoose.Schema({}, { strict: false });
+const TranscriptSchema = new mongoose.Schema({ _id: String }, { strict: false });
 const Transcript = mongoose.models.Transcript || mongoose.model('Transcript', TranscriptSchema);
 
 let cached = global._mongooseConn;
