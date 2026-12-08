@@ -508,10 +508,10 @@ module.exports = async (req, res) => {
                 let rosterCreator = null;
 
                 if (matchHistDoc) {
-                    rosterTeam1 = matchHistDoc.team1 || [];
-                    rosterTeam2 = matchHistDoc.team2 || [];
-                    rosterMvp = matchHistDoc.mvp || null;
-                    rosterCreator = matchHistDoc.creator || null;
+                    rosterTeam1 = (matchHistDoc.team1 || []).map(id => String(id));
+                    rosterTeam2 = (matchHistDoc.team2 || []).map(id => String(id));
+                    rosterMvp = matchHistDoc.mvp ? String(matchHistDoc.mvp) : null;
+                    rosterCreator = matchHistDoc.creator ? String(matchHistDoc.creator) : null;
                     if (matchHistDoc.mode) modeText = `MODO ${matchHistDoc.mode.toUpperCase()}`;
                     if (matchHistDoc.winner) {
                         winnerText = matchHistDoc.winner === 'team1' ? 'Equipo 1' : (matchHistDoc.winner === 'team2' ? 'Equipo 2' : (matchHistDoc.winner === 'annulled' ? 'Anulada' : matchHistDoc.winner));
@@ -520,7 +520,9 @@ module.exports = async (req, res) => {
 
                 // Calcular info de cabecera (jugadores, ganador, etc.)
                 let matchTitle = `Partida #${matchData.matchNumber || cleanId.split(':')[1]}`;
-                let dateStr = new Date(matchData.timestamp || Date.now()).toLocaleString('es-ES', { 
+                let dateStr = new Date(matchData.timestamp || Date.now()).toLocaleString('es-CO', {
+                    timeZone: 'America/Bogota',
+                    hour12: true,
                     dateStyle: 'full', 
                     timeStyle: 'medium' 
                 });
@@ -583,8 +585,8 @@ module.exports = async (req, res) => {
                         lastAuthorId = msg.author?.id;
                         lastTimestamp = msg.timestamp;
 
-                        const date = new Date(msg.timestamp).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-                        const fullDate = new Date(msg.timestamp).toLocaleString('es-ES');
+                        const date = new Date(msg.timestamp).toLocaleTimeString('es-CO', { timeZone: 'America/Bogota', hour12: true, hour: '2-digit', minute: '2-digit' });
+                        const fullDate = new Date(msg.timestamp).toLocaleString('es-CO', { timeZone: 'America/Bogota', hour12: true });
                         
                         let contentHtml = msg.content ? `<div class="message-text">${formatDiscordContent(msg.content, rolesMap, usersMap)}</div>` : '';
                         
@@ -665,7 +667,7 @@ module.exports = async (req, res) => {
                         }
 
                         if (msg.isEdited) {
-                            statusBadge += `<span class="status-badge badge-edited">✏️ (editado)</span>`;
+                            statusBadge += `<span class="status-badge badge-edited"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:3px;"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>(editado)</span>`;
                             if (msg.previousContent && msg.previousContent !== msg.content) {
                                 contentHtml += `
                                 <div class="edited-diff-box">
@@ -725,47 +727,48 @@ module.exports = async (req, res) => {
                         <meta charset="UTF-8">
                         <meta name="viewport" content="width=device-width, initial-scale=1.0">
                         <title>REAL STYLE • ${matchTitle}</title>
+                        <link rel="icon" type="image/png" href="${escapeHtml(brandLogoUrl)}">
                         <link rel="preconnect" href="https://fonts.googleapis.com">
                         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
                         <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
                         <style>
                             :root {
-                                --bg-body: #090a0f;
-                                --bg-channel: #11131a;
-                                --bg-header: #0d0f15;
-                                --bg-surface: #161922;
-                                --bg-message-hover: rgba(255, 255, 255, 0.03);
+                                --bg-body: #040b16;
+                                --bg-channel: #081426;
+                                --bg-header: #061020;
+                                --bg-surface: #0c1d36;
+                                --bg-message-hover: rgba(0, 176, 244, 0.05);
                                 --accent-cyan: #00b0f4;
-                                --accent-cyan-glow: rgba(0, 176, 244, 0.35);
+                                --accent-cyan-glow: rgba(0, 176, 244, 0.45);
                                 --accent-blue: #0088cc;
-                                --text-primary: #f1f5f9;
-                                --text-muted: #94a3b8;
-                                --border-subtle: rgba(255, 255, 255, 0.08);
+                                --text-primary: #f0f9ff;
+                                --text-muted: #93c5fd;
+                                --border-subtle: rgba(0, 176, 244, 0.22);
                             }
 
                             * { box-sizing: border-box; margin: 0; padding: 0; }
                             body {
                                 background-color: var(--bg-body);
-                                background-image: radial-gradient(circle at 50% 0%, rgba(0, 176, 244, 0.06) 0%, transparent 55%);
+                                background-image: radial-gradient(circle at 50% 0%, rgba(0, 176, 244, 0.16) 0%, transparent 60%);
                                 color: var(--text-primary);
                                 font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
                                 line-height: 1.5;
                                 -webkit-font-smoothing: antialiased;
                             }
                             ::-webkit-scrollbar { width: 8px; height: 8px; }
-                            ::-webkit-scrollbar-track { background: transparent; }
-                            ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 9999px; }
-                            ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
+                            ::-webkit-scrollbar-track { background: #040b16; }
+                            ::-webkit-scrollbar-thumb { background: rgba(0, 176, 244, 0.28); border-radius: 9999px; }
+                            ::-webkit-scrollbar-thumb:hover { background: rgba(0, 176, 244, 0.5); }
 
                             /* BARRA SUPERIOR HERO */
                             .hero-header {
-                                background: linear-gradient(180deg, rgba(19, 22, 32, 0.96) 0%, rgba(11, 13, 19, 0.96) 100%);
-                                border-bottom: 1px solid rgba(0, 176, 244, 0.22);
+                                background: linear-gradient(180deg, rgba(8, 22, 42, 0.96) 0%, rgba(5, 13, 26, 0.98) 100%);
+                                border-bottom: 1px solid rgba(0, 176, 244, 0.35);
                                 position: sticky;
                                 top: 0;
                                 z-index: 100;
                                 backdrop-filter: blur(18px);
-                                box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(0, 176, 244, 0.12);
+                                box-shadow: 0 10px 35px rgba(0, 10, 25, 0.8), 0 1px 0 rgba(0, 176, 244, 0.2);
                             }
                             .hero-inner {
                                 max-width: 1320px;
@@ -1012,9 +1015,9 @@ module.exports = async (req, res) => {
 
                             /* BARRA DE HERRAMIENTAS / BÚSQUEDA Y FILTROS */
                             .chat-toolbar {
-                                background: #0c0d11;
+                                background: #061121;
                                 padding: 14px 20px;
-                                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                                border-bottom: 1px solid rgba(0, 176, 244, 0.18);
                                 display: flex;
                                 flex-direction: column;
                                 gap: 12px;
@@ -1041,8 +1044,8 @@ module.exports = async (req, res) => {
                             }
                             .search-box-wrap input {
                                 width: 100%;
-                                background: #161923;
-                                border: 1px solid rgba(255, 255, 255, 0.1);
+                                background: #0b1c33;
+                                border: 1px solid rgba(0, 176, 244, 0.25);
                                 padding: 8px 14px 8px 36px;
                                 border-radius: 10px;
                                 font-size: 13px;
@@ -1125,9 +1128,11 @@ module.exports = async (req, res) => {
                             .replied-message {
                                 display: flex;
                                 align-items: center;
+                                flex: 0 0 100%;
+                                width: 100%;
                                 gap: 6px;
                                 margin-left: 56px;
-                                margin-bottom: 4px;
+                                margin-bottom: 6px;
                                 font-size: 12.5px;
                                 color: #b5bac1;
                                 cursor: pointer;
@@ -1413,15 +1418,15 @@ module.exports = async (req, res) => {
                                 gap: 10px;
                             }
                             .discord-embed {
-                                background: #161923;
+                                background: #0b1a30;
                                 border-left: 4px solid var(--embed-color, #00b0f4);
                                 border-radius: 8px;
                                 padding: 16px 20px;
                                 max-width: 620px;
-                                border-top: 1px solid rgba(255,255,255,0.06);
-                                border-right: 1px solid rgba(255,255,255,0.06);
-                                border-bottom: 1px solid rgba(255,255,255,0.06);
-                                box-shadow: 0 8px 24px rgba(0,0,0,0.38);
+                                border-top: 1px solid rgba(0, 176, 244, 0.16);
+                                border-right: 1px solid rgba(0, 176, 244, 0.16);
+                                border-bottom: 1px solid rgba(0, 176, 244, 0.16);
+                                box-shadow: 0 8px 24px rgba(0, 10, 25, 0.45);
                             }
                             .embed-content-wrapper {
                                 display: flex;
@@ -1819,7 +1824,7 @@ module.exports = async (req, res) => {
 
                                 <!-- EQUIPO 1 -->
                                 <div class="roster-team">
-                                    <div class="roster-team-title team1-tag"><span class="team-dot team-dot-blue"></span> Equipo 1 (${rosterTeam1.length}) ${/equipo\s*1/i.test(winnerText || '') ? '<span class="sb-winner-tag" style="margin-left:auto;padding:2px 7px;font-size:10px;">Ganador</span>' : ''}</div>
+                                    <div class="roster-team-title team1-tag"><span class="team-dot team-dot-blue"></span> Equipo 1 (${rosterTeam1.length}) ${/equipo\s*1/i.test(winnerText || '') ? '<span style="margin-left:auto;color:#fbbf24;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Ganador</span>' : ''}</div>
                                     <div class="roster-players-list">
                                         ${rosterTeam1.map(id => {
                                             const u = usersMap[id] || { name: `Usuario ${id}`, avatar: 'https://cdn.discordapp.com/embed/avatars/0.png' };
@@ -1843,7 +1848,7 @@ module.exports = async (req, res) => {
 
                                 <!-- EQUIPO 2 -->
                                 <div class="roster-team">
-                                    <div class="roster-team-title team2-tag"><span class="team-dot team-dot-red"></span> Equipo 2 (${rosterTeam2.length}) ${/equipo\s*2/i.test(winnerText || '') ? '<span class="sb-winner-tag" style="margin-left:auto;padding:2px 7px;font-size:10px;">Ganador</span>' : ''}</div>
+                                    <div class="roster-team-title team2-tag"><span class="team-dot team-dot-red"></span> Equipo 2 (${rosterTeam2.length}) ${/equipo\s*2/i.test(winnerText || '') ? '<span style="margin-left:auto;color:#fbbf24;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Ganador</span>' : ''}</div>
                                     <div class="roster-players-list">
                                         ${rosterTeam2.map(id => {
                                             const u = usersMap[id] || { name: `Usuario ${id}`, avatar: 'https://cdn.discordapp.com/embed/avatars/0.png' };
@@ -1875,7 +1880,7 @@ module.exports = async (req, res) => {
                                             hilo-de-partida
                                         </div>
                                         <div class="search-box-wrap">
-                                            <span class="search-icon">🔍</span>
+                                            <span class="search-icon" style="display:inline-flex;color:#38bdf8;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
                                             <input type="text" id="searchInput" placeholder="Buscar mensajes..." oninput="handleSearch(this.value)">
                                         </div>
                                     </div>
@@ -1911,7 +1916,7 @@ module.exports = async (req, res) => {
                         </div>
 
                         <footer class="page-footer">
-                            REAL STYLE COMMUNITY
+                            REAL STYLE COMMUNITY • DESARROLLADO POR PINEDA
                         </footer>
 
                         <!-- SCRIPTS INTERACTIVOS CLIENT-SIDE -->
