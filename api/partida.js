@@ -1813,6 +1813,7 @@ module.exports = async (req, res) => {
                                     <span class="pill-badge pill-mode"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> ${modeText}</span>
                                     ${winnerText ? `<span class="pill-badge pill-winner"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Ganador: ${escapeHtml(winnerText)}</span>` : ''}
                                     <span class="pill-badge pill-msgs"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> ${totalMessages} mensajes</span>
+                                    <button type="button" class="pill-badge pill-mode" id="copy-link-btn" onclick="copyMatchLink()" style="cursor:pointer;font-family:inherit;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Copiar enlace</button>
                                 </div>
                             </div>
                         </header>
@@ -2009,6 +2010,18 @@ module.exports = async (req, res) => {
                                 applyAllFilters();
                             }
 
+                            function copyMatchLink() {
+                                if (navigator.clipboard) {
+                                    navigator.clipboard.writeText(window.location.href).then(() => {
+                                        const btn = document.getElementById('copy-link-btn');
+                                        if (btn) {
+                                            const orig = btn.innerHTML;
+                                            btn.innerHTML = '¡Enlace copiado!';
+                                            setTimeout(() => { btn.innerHTML = orig; }, 1800);
+                                        }
+                                    });
+                                }
+                            }
                             function scrollToTop() {
                                 window.scrollTo({ top: 0, behavior: 'smooth' });
                             }
