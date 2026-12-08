@@ -4,6 +4,10 @@ const mongoose = require('mongoose');
 
 const TranscriptSchema = new mongoose.Schema({ _id: String }, { strict: false });
 const Transcript = mongoose.models.Transcript || mongoose.model('Transcript', TranscriptSchema);
+const PlayerSchema = new mongoose.Schema({ _id: String }, { strict: false });
+const Player = mongoose.models.Player || mongoose.model('Player', PlayerSchema);
+const MatchHistorySchema = new mongoose.Schema({}, { strict: false });
+const MatchHistory = mongoose.models.MatchHistory || mongoose.model('MatchHistory', MatchHistorySchema);
 
 let cached = global._mongooseConn;
 async function connectDB() {
@@ -387,7 +391,7 @@ module.exports = async (req, res) => {
 
                 // 2. Resolver usuarios ausentes o no mapeados desde MongoDB (Player & MatchHistory) y Discord API
                 try {
-                    const { Player, MatchHistory } = require('../../models');
+                    // Models Player & MatchHistory definidos arriba
                     const matchNum = matchData.matchNumber || Number(cleanId.split(/[:_]/).pop());
                     
                     // Extraer todos los IDs de menciones en el contenido de mensajes y embeds
