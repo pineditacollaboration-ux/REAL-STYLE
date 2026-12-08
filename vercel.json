@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/partida/:id",
+      "destination": "/api/partida?id=:id"
+    }
+  ]
+}

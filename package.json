@@ -1,0 +1,8 @@
+{
+  "name": "real-style-transcripts",
+  "version": "1.0.0",
+  "description": "Visor de transcripciones de partidas REAL STYLE para Vercel",
+  "dependencies": {
+    "mongoose": "^8.0.0"
+  }
+}
